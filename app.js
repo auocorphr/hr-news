@@ -1,6 +1,32 @@
+// 收集讀者意見的 Google Apps Script 網址，設定方式見私人 repo 的 likes/README.md。留空就不顯示按鈕
+const LIKE_URL='https://script.google.com/macros/s/AKfycbz_D5KwdTi53FPG56yA2Tl3KV89tGYIaVPZolXMDDaepV-F6Xjpcl4gPoVrP5263J0/exec';
 const SHORT={law:'法令',tech:'科技',market:'人力',pay:'薪酬',ai:'AI',er:'員工關係'};
 const $=i=>document.getElementById(i);
 const deck=$('deck');let cards=[],areas=[],cur=0;
+
+// 讀者意見：1 有幫助、-1 不需要、0 沒有意見。每張圖卡用不同的隨機代碼，才能更改，又不會把同一人的意見連在一起
+const memory={};
+const store={
+ get(id){try{return JSON.parse(localStorage.getItem('vote:'+id))}catch{return memory[id]}},
+ set(id,v){memory[id]=v;try{localStorage.setItem('vote:'+id,JSON.stringify(v))}catch{}}};
+const token=()=>[...crypto.getRandomValues(new Uint8Array(16))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const THUMB='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 10v11H3V10zM7 10l4-8a3 3 0 0 1 3 3v4h5a2 2 0 0 1 2 2.3l-1.4 8A2 2 0 0 1 17.6 21H7"/></svg>';
+function voteButtons(id){
+ const now=store.get(id)?.vote;
+ return [[1,'up','有幫助'],[-1,'down','不需要這類新聞']].map(([v,name,label])=>`<button class="vote ${name}" aria-label="${label}" title="${label}" data-id="${esc(id)}" data-vote="${v}" aria-pressed="${now===v}">${THUMB}</button>`).join('')}
+async function vote(b){
+ const pair=[...b.parentNode.querySelectorAll('.vote')],id=b.dataset.id,picked=+b.dataset.vote;
+ if(pair.some(x=>x.dataset.busy))return;
+ const saved=store.get(id)||{token:token(),vote:0},now=saved.vote===picked?0:picked; // 再按一次就取消
+ const paint=v=>pair.forEach(x=>x.setAttribute('aria-pressed',+x.dataset.vote===v));
+ store.set(id,saved);b.dataset.busy='1';paint(now);
+ try{
+  // text/plain 不會觸發預檢請求，Apps Script 不支援預檢
+  const res=await fetch(LIKE_URL,{method:'POST',credentials:'omit',signal:AbortSignal.timeout(15000),headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({card:id,token:saved.token,vote:now})});
+  if(!(await res.json()).ok)throw new Error('rejected');
+  store.set(id,{...saved,vote:now});toast({'1':'已記下：有幫助','-1':'已記下：不需要這類新聞','0':'已取消'}[now]);
+ }catch{paint(saved.vote);toast('沒送出，請再試一次')}
+ delete b.dataset.busy}
 
 let toastTimer;
 function toast(text){$('toast').textContent=text;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').textContent='',2500)}
@@ -59,15 +85,18 @@ function show(data){
  const d=new Date(data.date+'T00:00:00');
  $('date').textContent=`${d.getMonth()+1}月${d.getDate()}日星期${'日一二三四五六'[d.getDay()]}更新`;
  deck.innerHTML=cards.map(card).join('');
+ if(LIKE_URL)[...deck.children].forEach((a,i)=>a.querySelector('.act').insertAdjacentHTML('beforeend',voteButtons(cards[i].id)));
  $('chips').innerHTML=areas.map(a=>`<button class="${a}" aria-label="${esc(cards.find(k=>k.area===a).area_name)}">${SHORT[a]}</button>`).join('');
  $('nav').hidden=false;[...deck.children].forEach(fit);mark()}
 
 $('chips').onclick=e=>{const b=e.target.closest('button');if(b)go(cards.findIndex(k=>k.area===areas[[...$('chips').children].indexOf(b)]))};
 deck.addEventListener('scroll',()=>cards.length&&mark(),{passive:true});
+$('likeinfo').hidden=!LIKE_URL;
 addEventListener('resize',()=>{if(cards.length){[...deck.children].forEach(fit);mark()}});
 deck.addEventListener('click',e=>{
  const a=e.target.closest('article');if(!a)return;
  const k=cards[[...deck.children].indexOf(a)];
+ const v=e.target.closest('.vote');if(v)return vote(v);
  if(e.target.closest('.share'))return share(k);
  // 點圖卡任何地方都能打開完整摘要；連結照常開啟，選取文字時不打開
  if(a.querySelector('.more')&&!e.target.closest('.act')&&!String(getSelection()))more(k)});
@@ -82,9 +111,19 @@ if(matchMedia('(display-mode: standalone)').matches)$('ics').target='_blank';
 
 // 從主畫面打開時頁面可能還留在記憶體裡，回到前景就重新讀一次
 let shown='';
+// 網站更新後，手機可能還留著舊頁面（最多十分鐘）；發現版本不同就重新下載再打開
+async function outdated(version){
+ const mine=document.documentElement.dataset.version;
+ if(!version||!mine||version===mine||document.querySelector('dialog[open]'))return false;
+ try{const [tried,when]=(sessionStorage.getItem('update')||'').split(' ');
+  if(tried===version&&Date.now()-when<60000)return false; // 剛試過還是舊的，先照常顯示
+  sessionStorage.setItem('update',`${version} ${Date.now()}`)}
+ catch{return false}
+ await fetch(location.pathname,{cache:'reload'}).catch(()=>{});location.reload();return true}
 async function refresh(){
  try{const res=await fetch('cards.json',{cache:'no-store'});if(!res.ok)throw new Error(res.status);
-  const text=await res.text();if(text!==shown){show(JSON.parse(text));shown=text}}
+  const text=await res.text();if(await outdated(JSON.parse(text).version))return;
+  if(text!==shown){show(JSON.parse(text));shown=text}}
  catch{if(!shown)message('圖卡讀取失敗，請稍後再開一次。')}}
 document.addEventListener('visibilitychange',()=>document.hidden||refresh());
 refresh();
