@@ -18,7 +18,7 @@ function card(k,i){
  const pics=ART[k.area],pic=pics[cards.slice(0,i).filter(x=>x.area===k.area).length%pics.length];
  const size=k.title.length>45?'xl':k.title.length>26?'l':'';
  const title=esc(k.title).split('，').map((x,n,l)=>`<span>${x}${n<l.length-1?'，':''}</span>`).join('');
- return `<article class="${k.area}" aria-label="第 ${i+1} 張，共 ${cards.length} 張"><svg viewBox="0 0 360 240" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${pic}</svg><div class="txt"><span class="tag">${esc(k.area_name)}</span><h2 class="${size}">${title}</h2><p>${esc(k.summary)}</p><p class="v">AI 摘要，請以原文為準${k.original?`<br><span lang="en">${esc(k.original)}</span>`:''}</p></div><div class="act"><a class="src" href="${link(k.url)}" target="_blank" rel="noopener noreferrer">${esc(k.source)} ${day(k.published)}</a></div></article>`}
+ return `<article class="${k.area}" aria-label="第 ${i+1} 張，共 ${cards.length} 張"><svg viewBox="0 0 360 240" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${pic}</svg><div class="txt"><span class="tag">${esc(k.area_name)}${k.region?`<i>${k.region==='global'?`全球・${esc(k.country)}`:'在地'}</i>`:''}</span><h2 class="${size}">${title}</h2><p>${esc(k.summary)}</p><p class="v">AI 摘要，請以原文為準${k.original?`<br><span lang="${esc(k.lang||'en')}">${esc(k.original)}</span>`:''}</p></div><div class="act"><a class="src" href="${link(k.url)}" target="_blank" rel="noopener noreferrer">${esc(k.source)} ${day(k.published)}</a></div></article>`}
 
 function mark(){
  const m=deck.scrollLeft+deck.clientWidth/2;let best=1e9;

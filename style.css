@@ -14,7 +14,7 @@ header p{margin:2px 0 0;font-size:13px;color:var(--dim)}
 article{flex:0 0 min(100%,400px);scroll-snap-align:center;border-radius:26px;background:var(--c);color:var(--t);display:flex;flex-direction:column;overflow:hidden}
 article>svg{flex:1 1 0;min-height:110px;width:100%;display:block;overflow:visible;clip-path:inset(0 -999px)}
 .txt{padding:14px 22px 0;flex:none}
-.tag{font-size:14px;font-weight:700}
+.tag{font-size:14px;font-weight:700}.tag i{font-style:normal;margin-left:8px;padding:2px 9px;border:1.5px solid;border-radius:99px;font-size:13px}
 h2{font-size:clamp(23px,6.6vw,28px);line-height:1.25;font-weight:900;margin:4px 0 8px}h2 span{display:inline-block}
 .txt p{margin:0;font-size:16px}
 .txt .v{margin-top:8px;font-size:13px;line-height:1.45}h2.l{font-size:21px}h2.xl{font-size:18px;line-height:1.35}.act{padding:8px 22px 14px;flex:none}
