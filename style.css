@@ -1,0 +1,37 @@
+:root{color-scheme:light dark;--bg:light-dark(#fff,#15171a);--ink:light-dark(#16181c,#f3f3f0);--dim:light-dark(#5a5f68,#a9aeb6);--soft:light-dark(#efefec,#262a2f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;display:flex;flex-direction:column;overflow-x:clip}
+button,a.src{font:inherit;color:inherit;border:0;background:none;cursor:pointer;min-height:44px}a.src{display:flex;align-items:center}
+:focus-visible{outline:3px solid #2f6bff;outline-offset:2px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px 8px;width:100%;max-width:1000px;margin:auto;flex:none}
+h1{font-size:22px;line-height:1.2;font-weight:900;margin:0}
+header p{margin:2px 0 0;font-size:13px;color:var(--dim)}
+#sub{background:var(--ink);color:var(--bg);border-radius:22px;padding:0 18px;font-weight:700;font-size:15px;flex:none}
+#deck{flex:1 1 0;min-height:440px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px max(20px,calc(50% - 200px));scrollbar-width:none;scroll-behavior:smooth}
+#deck::-webkit-scrollbar{display:none}
+article{flex:0 0 min(100%,400px);scroll-snap-align:center;border-radius:26px;background:var(--c);color:var(--t);display:flex;flex-direction:column;overflow:hidden}
+article>svg{flex:1 1 0;min-height:110px;width:100%;display:block;overflow:visible;clip-path:inset(0 -999px)}
+.txt{padding:14px 22px 0;flex:none}
+.tag{font-size:14px;font-weight:700}
+h2{font-size:clamp(23px,6.6vw,28px);line-height:1.25;font-weight:900;margin:4px 0 8px}h2 span{display:inline-block}
+.txt p{margin:0;font-size:16px}
+.txt .v{margin-top:8px;font-size:13px;line-height:1.45}h2.l{font-size:21px}h2.xl{font-size:18px;line-height:1.35}.act{padding:8px 22px 14px;flex:none}
+.src{text-align:left;text-decoration:underline;text-underline-offset:4px;padding:0;font-size:15px;font-weight:500}
+footer{flex:none;padding:6px 20px 14px;width:100%;max-width:440px;margin:auto}
+nav{display:flex;align-items:center;justify-content:space-between}
+nav button{width:44px;font-size:24px;line-height:1}nav button:disabled{opacity:.25;cursor:default}
+#chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}#chips button{flex:1 0 auto;padding:0 11px;border-radius:22px;background:var(--soft);font-size:14px;font-weight:700}#chips button[aria-current]{background:var(--c);color:var(--t)}
+dialog{border:0;border-radius:22px;padding:22px;width:min(400px,calc(100% - 32px));background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#000a}dialog h2{font-size:22px}dialog h3{margin:14px 0 0;font-size:16px}dialog p{margin:2px 0}dialog .small{margin-top:12px;font-size:14px;color:var(--dim)}
+#empty{margin:auto;padding:20px;text-align:center}
+dialog button{width:100%;margin-top:18px;border-radius:24px;background:var(--ink);color:var(--bg);font-weight:700}
+@media(max-height:700px){article>svg{min-height:84px}.txt{padding-top:8px}h2{font-size:21px;margin:2px 0 6px}h2.l{font-size:18px}h2.xl{font-size:16px}.txt p:not(.v){font-size:15px;line-height:1.5}.txt .v{margin-top:6px;font-size:12px}.act{padding:4px 22px 8px}}
+@media(prefers-reduced-motion:reduce){#deck{scroll-behavior:auto}}
+.law{--c:#0d5c4b;--t:#fff}
+.tech{--c:#ffd24a;--t:#16181c}
+.market{--c:#ff7a63;--t:#16181c}
+.pay{--c:#b9a4f0;--t:#1d1240}
+.ai{--c:#f6b3c6;--t:#3a1026}
+.er{--c:#8ccdf0;--t:#10243a}

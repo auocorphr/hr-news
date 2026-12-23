@@ -1,0 +1,82 @@
+{
+ "date": "2026-12-23",
+ "cards": [
+  {
+   "id": "5a4735ed87ac",
+   "area": "law",
+   "area_name": "勞動法令",
+   "title": "2027年勞動新制上路，持續守護勞工！",
+   "summary": "自2027年1月1日起，每月最低工資調升為30,900元，每小時最低工資調升為205元，約220萬名勞工受惠。同時，外送員每筆訂單基本報酬之保障金額也配合調升。",
+   "original": "",
+   "source": "勞動部",
+   "published": "2026-12-23",
+   "url": "https://www.mol.gov.tw/1607/1632/1633/102791/"
+  },
+  {
+   "id": "0a8017e68b9d",
+   "area": "law",
+   "area_name": "勞動法令",
+   "title": "危險作業風險評估及通報新制明年元旦上路 勞動部提供線上工具及輔導資源協助業者事前防災",
+   "summary": "勞動部公告危險作業風險評估、預防措施及作業前通報相關規定，將自116年1月1日起施行，協助業者事前防災並降低職災。",
+   "original": "",
+   "source": "勞動部",
+   "published": "2026-12-22",
+   "url": "https://www.mol.gov.tw/1607/1632/1633/102772/"
+  },
+  {
+   "id": "077f8928948c",
+   "area": "market",
+   "area_name": "人力市場動態",
+   "title": "115年11月就業人數為1,163.4萬人，失業人數為39.8萬人，失業率為3.31%，季調失業率為3.33%，勞動力參與率為59.56%",
+   "summary": "11月就業人數為1,163萬4千人，失業人數39萬8千人，失業率為3.31%，勞動力參與率為59.56%。",
+   "original": "",
+   "source": "主計總處",
+   "published": "2026-12-22",
+   "url": "https://www.dgbas.gov.tw/News_Content.aspx?n=3602&s=236955"
+  },
+  {
+   "id": "2f50c12317cf",
+   "area": "pay",
+   "area_name": "薪酬與獎酬競爭力",
+   "title": "115年10月工業及服務業本國籍全時員工人數為754萬8千人，經常性薪資中位數為41,482元，平均數為52,622元，分別年增3.07%及2.90%",
+   "summary": "115年10月工業及服務業本國籍全時員工經常性薪資中位數為41,482元，平均數為52,622元，分別年增3.07%及2.90%。",
+   "original": "",
+   "source": "主計總處",
+   "published": "2026-12-10",
+   "url": "https://www.dgbas.gov.tw/News_Content.aspx?n=3602&s=236928"
+  },
+  {
+   "id": "f53140829751",
+   "area": "ai",
+   "area_name": "AI 與技能轉型",
+   "title": "勞動部發布「雇主運用人工智慧之勞動權益保障指引」 掌握AI的創新與效益，保障勞動者權益",
+   "summary": "勞動部發布指引協助企業因應 AI 職場應用，強調人為最終決策與監督原則，並鼓勵透過勞資溝通凝聚共識，保障勞動者權益。",
+   "original": "",
+   "source": "勞動部",
+   "published": "2026-12-15",
+   "url": "https://www.mol.gov.tw/1607/1632/1633/102661/"
+  },
+  {
+   "id": "4e48ec2c8092",
+   "area": "er",
+   "area_name": "員工關係與組織風險",
+   "title": "Kenosha Nissan 將在 EEOC 報復訴訟中支付 $260,000",
+   "summary": "位於威斯康辛州 Kenosha 的汽車經銷商 Kenosha Nissan 將支付 $260,000 並提供其他救濟，以和解美國 EEOC 提起的違法報復訴訟。",
+   "original": "Kenosha Nissan to Pay $260,000 in EEOC Retaliation Lawsuit",
+   "source": "美國 EEOC",
+   "published": "2026-12-22",
+   "url": "https://www.eeoc.gov/newsroom/kenosha-nissan-pay-260000-eeoc-retaliation-lawsuit"
+  },
+  {
+   "id": "225da6253fa4",
+   "area": "er",
+   "area_name": "員工關係與組織風險",
+   "title": "Proper 21 將在 EEOC 懷孕歧視訴訟中支付 $60,000",
+   "summary": "在華盛頓營運的餐廳連鎖 Proper 21 將支付 $60,000，以和解美國 EEOC 提起的懷孕歧視訴訟。",
+   "original": "Proper 21 to Pay $60,000 in EEOC Pregnancy Discrimination Suit",
+   "source": "美國 EEOC",
+   "published": "2026-12-18",
+   "url": "https://www.eeoc.gov/newsroom/proper-21-pay-60000-eeoc-pregnancy-discrimination-suit"
+  }
+ ]
+}
