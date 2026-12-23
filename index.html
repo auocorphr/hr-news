@@ -11,11 +11,15 @@
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 </head><body>
-<header><div><h1>每日 HR 新聞</h1><p id="date"></p></div><button id="sub">加到主畫面</button></header>
+<header><div><h1>每日 HR 新聞</h1><p id="date"></p></div><div id="tools"><button id="bell" aria-label="每日提醒"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V10a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></svg></button><button id="sub">加到主畫面</button></div></header>
 <main id="deck" tabindex="0" aria-label="圖卡，可左右滑動"></main>
 <footer><div id="nav" hidden><nav><button id="prev" aria-label="上一張">‹</button><b id="pos" aria-live="polite"></b><button id="fwd" aria-label="下一張">›</button></nav>
 <div id="chips" aria-label="跳到面向"></div></div></footer>
+<p id="toast" role="status"></p>
 <dialog id="how" aria-labelledby="howt"><h2 id="howt">加到手機主畫面</h2><p>不用下載 App，也不用註冊。</p>
 <h3>iPhone</h3><p>用 Safari 開啟，點「分享」，選「加入主畫面」。</p><h3>Android</h3><p>用 Chrome 開啟，點右上角選單，選「加到主畫面」。</p>
-<h3>關於內容</h3><p class="small">資料來源為各機關公開的新聞稿，每張圖卡都標示來源並附原文連結。中文摘要由 AI 產生，經人工挑選，請以原文為準，也不代表各機關立場。</p><button id="ok">知道了</button></dialog>
+<h3>關於內容</h3><p class="small">資料來源為各機關公開的新聞稿，每張圖卡都標示來源並附原文連結。新聞由系統挑選，必要時由人工調整。中文摘要由 AI 產生，請以原文為準，也不代表各機關立場。</p><button id="ok">知道了</button></dialog>
+<dialog id="remind" aria-labelledby="remindt"><h2 id="remindt">每日提醒</h2><p>在行事曆加上週一到週五早上 <b>8:30</b>（臺灣時間）的提醒，附上這個網站的連結。</p>
+<a class="big" id="ics" href="reminder.ics">iPhone 或 Outlook 行事曆</a><a class="big" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%E7%9C%8B%E4%BB%8A%E5%A4%A9%E7%9A%84%20HR%20%E6%96%B0%E8%81%9E&amp;dates=20261224T083000/20261224T083500&amp;ctz=Asia/Taipei&amp;recur=RRULE%3AFREQ%3DWEEKLY%3BBYDAY%3DMO%2CTU%2CWE%2CTH%2CFR&amp;details=https%3A%2F%2Fauocorphr.github.io%2Fhr-news%2F&amp;crm=AVAILABLE" target="_blank" rel="noopener noreferrer">Google 日曆</a>
+<p class="small">Outlook 要用電腦開啟。新版 Outlook 如果打不開檔案，請到網頁版 Outlook 的「行事曆」→「新增行事曆」→「從檔案上傳」。Google 日曆的通知時間依你自己的預設設定。</p><p class="small">國定假日也會提醒。不需要時，在行事曆刪除整個系列就可以。</p><button id="remindok">關閉</button></dialog>
 <script src="app.js"></script></body></html>

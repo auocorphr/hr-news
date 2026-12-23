@@ -9,6 +9,9 @@ header{display:flex;align-items:center;justify-content:space-between;gap:12px;pa
 h1{font-size:22px;line-height:1.2;font-weight:900;margin:0}
 header p{margin:2px 0 0;font-size:13px;color:var(--dim)}
 #sub{background:var(--ink);color:var(--bg);border-radius:22px;padding:0 18px;font-weight:700;font-size:15px;flex:none}
+#tools{display:flex;gap:8px;flex:none}#bell{width:44px;padding:0;display:grid;place-items:center;border-radius:50%;background:var(--soft)}#bell svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+@media(max-width:379px){h1{font-size:18px}#sub{padding:0 12px;font-size:14px}}
+.big{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:12px;border:1.5px solid;border-radius:24px;color:inherit;font-weight:700;text-decoration:none}
 #deck{flex:1 1 0;min-height:440px;display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding:4px max(20px,calc(50% - 200px));scrollbar-width:none;scroll-behavior:smooth}
 #deck::-webkit-scrollbar{display:none}
 article{flex:0 0 min(100%,400px);scroll-snap-align:center;border-radius:26px;background:var(--c);color:var(--t);display:flex;flex-direction:column;overflow:hidden}
@@ -18,6 +21,9 @@ article>svg{flex:1 1 0;min-height:110px;width:100%;display:block;overflow:visibl
 h2{font-size:clamp(23px,6.6vw,28px);line-height:1.25;font-weight:900;margin:4px 0 8px}h2 span{display:inline-block}
 .txt p{margin:0;font-size:16px}
 .txt .v{margin-top:8px;font-size:13px;line-height:1.45}h2.l{font-size:21px}h2.xl{font-size:18px;line-height:1.35}.act{padding:8px 22px 14px;flex:none}
+.act{display:flex;align-items:center;gap:10px}.src{margin-right:auto}
+.share{flex:none;width:44px;padding:0;display:grid;place-items:center;border:1.5px solid;border-radius:50%}.share svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#toast{position:fixed;left:50%;bottom:130px;transform:translateX(-50%);margin:0;padding:10px 18px;border-radius:22px;background:#16181c;color:#fff;font-size:15px;white-space:nowrap}#toast:empty{display:none}
 .src{text-align:left;text-decoration:underline;text-underline-offset:4px;padding:0;font-size:15px;font-weight:500}
 footer{flex:none;padding:6px 20px 14px;width:100%;max-width:440px;margin:auto}
 nav{display:flex;align-items:center;justify-content:space-between}

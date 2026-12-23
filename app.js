@@ -18,7 +18,17 @@ function card(k,i){
  const pics=ART[k.area],pic=pics[cards.slice(0,i).filter(x=>x.area===k.area).length%pics.length];
  const size=k.title.length>45?'xl':k.title.length>26?'l':'';
  const title=esc(k.title).split('，').map((x,n,l)=>`<span>${x}${n<l.length-1?'，':''}</span>`).join('');
- return `<article class="${k.area}" aria-label="第 ${i+1} 張，共 ${cards.length} 張"><svg viewBox="0 0 360 240" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${pic}</svg><div class="txt"><span class="tag">${esc(k.area_name)}${k.region?`<i>${k.region==='global'?`全球・${esc(k.country)}`:'在地'}</i>`:''}</span><h2 class="${size}">${title}</h2><p>${esc(k.summary)}</p><p class="v">AI 摘要，請以原文為準${k.original?`<br><span lang="${esc(k.lang||'en')}">${esc(k.original)}</span>`:''}</p></div><div class="act"><a class="src" href="${link(k.url)}" target="_blank" rel="noopener noreferrer">${esc(k.source)} ${day(k.published)}</a></div></article>`}
+ return `<article class="${k.area}" aria-label="第 ${i+1} 張，共 ${cards.length} 張"><svg viewBox="0 0 360 240" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${pic}</svg><div class="txt"><span class="tag">${esc(k.area_name)}${k.region?`<i>${k.region==='global'?`全球・${esc(k.country)}`:'在地'}</i>`:''}</span><h2 class="${size}">${title}</h2><p>${esc(k.summary)}</p><p class="v">AI 摘要，請以原文為準${k.original?`<br><span lang="${esc(k.lang||'en')}">${esc(k.original)}</span>`:''}</p></div><div class="act"><a class="src" href="${link(k.url)}" target="_blank" rel="noopener noreferrer">${esc(k.source)} ${day(k.published)}</a><button class="share" aria-label="分享這則新聞"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v8h14v-8"/></svg></button></div></article>`}
+
+let toastTimer;
+function toast(text){$('toast').textContent=text;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').textContent='',2500)}
+// 分享原文連結，因為圖卡在下一期就會換掉
+async function share(k){
+ if(navigator.share){
+  try{return await navigator.share({text:k.title,url:k.url})}
+  catch(e){if(e.name==='AbortError')return}} // 使用者自己取消
+ try{await navigator.clipboard.writeText(`${k.title}\n${k.url}`);toast('已複製標題和連結')}
+ catch{toast('無法分享，請點來源開啟原文')}}
 
 function mark(){
  const m=deck.scrollLeft+deck.clientWidth/2;let best=1e9;
@@ -42,9 +52,13 @@ function show(data){
 $('chips').onclick=e=>{const b=e.target.closest('button');if(b)go(cards.findIndex(k=>k.area===areas[[...$('chips').children].indexOf(b)]))};
 deck.addEventListener('scroll',()=>cards.length&&mark(),{passive:true});
 addEventListener('resize',()=>cards.length&&mark());
+deck.addEventListener('click',e=>{const b=e.target.closest('.share');if(b)share(cards[[...deck.children].indexOf(b.closest('article'))])});
 $('prev').onclick=()=>go(cur-1);$('fwd').onclick=()=>go(cur+1);
 addEventListener('keydown',e=>{if(!cards.length||document.querySelector('dialog[open]'))return;if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
 $('sub').onclick=()=>$('how').showModal();$('ok').onclick=()=>$('how').close();
+$('bell').onclick=()=>$('remind').showModal();$('remindok').onclick=()=>$('remind').close();
+// 從主畫面打開時沒有瀏覽器介面，另開視窗才看得到加入行事曆的畫面
+if(matchMedia('(display-mode: standalone)').matches)$('ics').target='_blank';
 
 // 從主畫面打開時頁面可能還留在記憶體裡，回到前景就重新讀一次
 let shown='';
