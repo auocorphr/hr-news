@@ -36,6 +36,13 @@ async function shareText(k){
  try{await navigator.clipboard.writeText(words(k));toast('已複製標題和連結')}
  catch{toast('無法分享，請點來源開啟原文')}}
 
+// 圖卡只放短摘要，點開才看完整的
+function more(k){
+ $('more').className=k.area;$('moretag').textContent=k.area_name;$('moret').textContent=k.title;$('moretext').textContent=k.detail||k.summary;
+ $('moreorig').textContent=k.original||'';$('moreorig').lang=k.lang||'en';$('moreorig').hidden=!k.original;
+ $('moresrc').href=/^https:\/\//.test(k.url)?k.url:'#';$('moresrc').textContent=`看原文（${k.source} ${day(k.published)}）`;
+ $('more').showModal();$('more').scrollTop=0}
+
 function mark(){
  const m=deck.scrollLeft+deck.clientWidth/2;let best=1e9;
  [...deck.children].forEach((a,i)=>{const d=Math.abs(a.offsetLeft-deck.offsetLeft+a.offsetWidth/2-m);if(d<best){best=d;cur=i}});
@@ -46,21 +53,27 @@ function go(i){const a=deck.children[Math.max(0,Math.min(cards.length-1,i))];dec
 function message(text){deck.innerHTML=`<p id="empty">${esc(text)}</p>`;$('nav').hidden=true}
 
 function show(data){
- cards=data.cards.filter(k=>ART[k.area]);
+ cards=data.cards.filter(k=>SHORT[k.area]);
  if(!cards.length)return message('目前沒有圖卡。');
  areas=[...new Set(cards.map(k=>k.area))];
  const d=new Date(data.date+'T00:00:00');
  $('date').textContent=`${d.getMonth()+1}月${d.getDate()}日星期${'日一二三四五六'[d.getDay()]}更新`;
  deck.innerHTML=cards.map(card).join('');
  $('chips').innerHTML=areas.map(a=>`<button class="${a}" aria-label="${esc(cards.find(k=>k.area===a).area_name)}">${SHORT[a]}</button>`).join('');
- $('nav').hidden=false;mark()}
+ $('nav').hidden=false;[...deck.children].forEach(fit);mark()}
 
 $('chips').onclick=e=>{const b=e.target.closest('button');if(b)go(cards.findIndex(k=>k.area===areas[[...$('chips').children].indexOf(b)]))};
 deck.addEventListener('scroll',()=>cards.length&&mark(),{passive:true});
-addEventListener('resize',()=>cards.length&&mark());
-deck.addEventListener('click',e=>{const b=e.target.closest('.share');if(b)share(cards[[...deck.children].indexOf(b.closest('article'))])});
+addEventListener('resize',()=>{if(cards.length){[...deck.children].forEach(fit);mark()}});
+deck.addEventListener('click',e=>{
+ const a=e.target.closest('article');if(!a)return;
+ const k=cards[[...deck.children].indexOf(a)];
+ if(e.target.closest('.share'))return share(k);
+ // 點圖卡任何地方都能打開完整摘要；連結照常開啟，選取文字時不打開
+ if(a.querySelector('.more')&&!e.target.closest('.act')&&!String(getSelection()))more(k)});
 $('prev').onclick=()=>go(cur-1);$('fwd').onclick=()=>go(cur+1);
 addEventListener('keydown',e=>{if(!cards.length||document.querySelector('dialog[open]'))return;if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+$('moreok').onclick=()=>$('more').close();
 $('sub').onclick=()=>$('how').showModal();$('ok').onclick=()=>$('how').close();
 $('bell').onclick=()=>$('remind').showModal();$('remindok').onclick=()=>$('remind').close();
 $('toapp').onclick=sharePicture;$('shareok').onclick=()=>$('sharedlg').close();
