@@ -22,4 +22,7 @@
 <dialog id="remind" aria-labelledby="remindt"><h2 id="remindt">每日提醒</h2><p>在行事曆加上週一到週五早上 <b>8:30</b>（臺灣時間）的提醒，附上這個網站的連結。</p>
 <a class="big" id="ics" href="reminder.ics">iPhone 或 Outlook 行事曆</a><a class="big" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%E7%9C%8B%E4%BB%8A%E5%A4%A9%E7%9A%84%20HR%20%E6%96%B0%E8%81%9E&amp;dates=20261224T083000/20261224T083500&amp;ctz=Asia/Taipei&amp;recur=RRULE%3AFREQ%3DWEEKLY%3BBYDAY%3DMO%2CTU%2CWE%2CTH%2CFR&amp;details=https%3A%2F%2Fauocorphr.github.io%2Fhr-news%2F&amp;crm=AVAILABLE" target="_blank" rel="noopener noreferrer">Google 日曆</a>
 <p class="small">Outlook 要用電腦開啟。新版 Outlook 如果打不開檔案，請到網頁版 Outlook 的「行事曆」→「新增行事曆」→「從檔案上傳」。Google 日曆的通知時間依你自己的預設設定。</p><p class="small">國定假日也會提醒。不需要時，在行事曆刪除整個系列就可以。</p><button id="remindok">關閉</button></dialog>
-<script src="app.js"></script></body></html>
+<dialog id="sharedlg" aria-labelledby="sharet"><h2 id="sharet">分享圖卡</h2><img id="shareimg" alt="">
+<a class="big" id="toline" target="_blank" rel="noopener">LINE</a><button class="big" id="toapp">Email 或其他 App</button><a class="big" id="tomail" hidden>Email</a><a class="big" id="save" download="hr-news.png" hidden>下載圖卡圖片</a>
+<button id="shareok">關閉</button></dialog>
+<script src="card.js"></script><script src="app.js"></script></body></html>

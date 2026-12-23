@@ -33,6 +33,7 @@ dialog{border:0;border-radius:22px;padding:22px;width:min(400px,calc(100% - 32px
 dialog::backdrop{background:#000a}dialog h2{font-size:22px}dialog h3{margin:14px 0 0;font-size:16px}dialog p{margin:2px 0}dialog .small{margin-top:12px;font-size:14px;color:var(--dim)}
 #empty{margin:auto;padding:20px;text-align:center}
 dialog button{width:100%;margin-top:18px;border-radius:24px;background:var(--ink);color:var(--bg);font-weight:700}
+#shareimg{display:block;height:min(38vh,320px);margin:12px auto 0;border-radius:14px}dialog .big{width:100%;background:none;color:inherit}dialog .big[hidden]{display:none}dialog .big:disabled{opacity:.4}
 @media(max-height:700px){article>svg{min-height:84px}.txt{padding-top:8px}h2{font-size:21px;margin:2px 0 6px}h2.l{font-size:18px}h2.xl{font-size:16px}.txt p:not(.v){font-size:15px;line-height:1.5}.txt .v{margin-top:6px;font-size:12px}.act{padding:4px 22px 8px}}
 @media(prefers-reduced-motion:reduce){#deck{scroll-behavior:auto}}
 .law{--c:#0d5c4b;--t:#fff}
@@ -41,3 +42,5 @@ dialog button{width:100%;margin-top:18px;border-radius:24px;background:var(--ink
 .pay{--c:#b9a4f0;--t:#1d1240}
 .ai{--c:#f6b3c6;--t:#3a1026}
 .er{--c:#8ccdf0;--t:#10243a}
+/* 分享出去的連結頁 c/*.html */
+.one{display:block;max-width:440px;margin:auto;padding:16px 20px 32px;overflow:auto}.one img{display:block;width:100%;border-radius:22px}
