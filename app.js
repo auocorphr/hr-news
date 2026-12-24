@@ -2,7 +2,7 @@
 const LIKE_URL='https://script.google.com/macros/s/AKfycbz_D5KwdTi53FPG56yA2Tl3KV89tGYIaVPZolXMDDaepV-F6Xjpcl4gPoVrP5263J0/exec';
 const SHORT={law:'法令',tech:'科技',market:'人力',pay:'薪酬',ai:'AI',er:'員工關係'};
 const $=i=>document.getElementById(i);
-const deck=$('deck');let cards=[],areas=[],cur=0;
+const deck=$('deck');let all=[],latest='',cards=[],areas=[],cur=0;
 
 // 讀者意見：1 有幫助、-1 不需要、0 沒有意見。每張圖卡用不同的隨機代碼，才能更改，又不會把同一人的意見連在一起
 const memory={};
@@ -78,16 +78,25 @@ function mark(){
 function go(i){const a=deck.children[Math.max(0,Math.min(cards.length-1,i))];deck.scrollTo({left:a.offsetLeft-deck.offsetLeft-(deck.clientWidth-a.offsetWidth)/2})}
 function message(text){deck.innerHTML=`<p id="empty">${esc(text)}</p>`;$('nav').hidden=true}
 
+const longDay=s=>{const d=new Date(s+'T00:00:00');return `${d.getMonth()+1}月${d.getDate()}日星期${'日一二三四五六'[d.getDay()]}`};
 function show(data){
- cards=data.cards.filter(k=>SHORT[k.area]);
- if(!cards.length)return message('目前沒有圖卡。');
- areas=[...new Set(cards.map(k=>k.area))];
- const d=new Date(data.date+'T00:00:00');
- $('date').textContent=`${d.getMonth()+1}月${d.getDate()}日星期${'日一二三四五六'[d.getDay()]}更新`;
+ all=data.cards.filter(k=>SHORT[k.area]);
+ if(!all.length)return message('目前沒有圖卡。');
+ latest=all[0].edition;
+ $('date').hidden=false;showDay(latest)}
+function showDay(date){
+ cards=all.filter(k=>k.edition===date);areas=[...new Set(cards.map(k=>k.area))];
+ $('date').textContent=longDay(date);$('date').classList.toggle('past',date!==latest);
+ $('date').setAttribute('aria-label',`${longDay(date)}，選擇其他日期`);
  deck.innerHTML=cards.map(card).join('');
  if(LIKE_URL)[...deck.children].forEach((a,i)=>a.querySelector('.act').insertAdjacentHTML('beforeend',voteButtons(cards[i].id)));
  $('chips').innerHTML=areas.map(a=>`<button class="${a}" aria-label="${esc(cards.find(k=>k.area===a).area_name)}">${SHORT[a]}</button>`).join('');
- $('nav').hidden=false;[...deck.children].forEach(fit);mark()}
+ $('nav').hidden=false;[...deck.children].forEach(fit);deck.scrollTo({left:0,behavior:'instant'});mark()}
+// 過刊：點上方日期，選最近幾天的其中一天
+function pickDay(){
+ const now=cards[0].edition;
+ $('daylist').innerHTML=[...new Set(all.map(k=>k.edition))].map(d=>`<button data-day="${esc(d)}"${d===now?' aria-current="true"':''}><span>${longDay(d)}${d===latest?'・最新':''}</span><span>${all.filter(k=>k.edition===d).length} 張</span></button>`).join('');
+ $('days').showModal()}
 
 $('chips').onclick=e=>{const b=e.target.closest('button');if(b)go(cards.findIndex(k=>k.area===areas[[...$('chips').children].indexOf(b)]))};
 deck.addEventListener('scroll',()=>cards.length&&mark(),{passive:true});
@@ -102,6 +111,8 @@ deck.addEventListener('click',e=>{
  if(a.querySelector('.more')&&!e.target.closest('.act')&&!String(getSelection()))more(k)});
 $('prev').onclick=()=>go(cur-1);$('fwd').onclick=()=>go(cur+1);
 addEventListener('keydown',e=>{if(!cards.length||document.querySelector('dialog[open]'))return;if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
+$('date').onclick=pickDay;$('daysok').onclick=()=>$('days').close();
+$('daylist').onclick=e=>{const b=e.target.closest('button');if(b){$('days').close();showDay(b.dataset.day)}};
 $('moreok').onclick=()=>$('more').close();
 $('sub').onclick=()=>$('how').showModal();$('ok').onclick=()=>$('how').close();
 $('bell').onclick=()=>$('remind').showModal();$('remindok').onclick=()=>$('remind').close();
