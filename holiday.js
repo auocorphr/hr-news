@@ -17,7 +17,7 @@ teacher:['教師節','謝謝老師！教師節快樂！','📚✏️⭐','<path 
 moon:['中秋節','中秋節快樂，月圓人團圓！','🥮🌕✨','<circle cx="24" cy="24" r="22.5" fill="#ffd978"/><g fill="#f3c04f"><circle cx="39" cy="17" r="3"/><circle cx="7.5" cy="19" r="2.3"/><circle cx="41" cy="27" r="1.8"/></g><path d="M18 20C12 13 12 2 16 2s6 8 6 16zM30 20c6-7 6-18 2-18s-6 8-6 16z" fill="#fff"/><path d="M17.5 16c-2.5-4-3-10-1.5-10s2.5 5 3 10zM30.5 16c2.5-4 3-10 1.5-10s-2.5 5-3 10z" fill="#f7b3b3"/><path d="M12 42c1-6 5-9 12-9s11 3 12 9a22.5 22.5 0 0 1-24 0z" fill="#fff"/><ellipse cx="24" cy="27" rx="13" ry="11" fill="#fff"/>'+face(24,26.5,5.5)+'<rect x="17" y="35.5" width="14" height="7.5" rx="3" fill="#c98343"/><path d="M20 37.500v3.500M24 37.500v3.500M28 37.500v3.5" stroke="#e8b06c" stroke-width="1.5" stroke-linecap="round"/><circle cx="16.5" cy="39" r="2.6" fill="#fff" stroke="#f0e2d0" stroke-width=".7"/><circle cx="31.5" cy="39" r="2.6" fill="#fff" stroke="#f0e2d0" stroke-width=".7"/>'],
 national:['國慶日','國慶快樂！','🎆🎇🎉','<circle cx="11" cy="12" r="6.5" fill="#3f3a3c"/><circle cx="37" cy="12" r="6.5" fill="#3f3a3c"/><circle cx="11" cy="12" r="3.2" fill="#8a6f68"/><circle cx="37" cy="12" r="3.2" fill="#8a6f68"/><path d="M7 47c0-9 6-13 17-13s17 4 17 13z" fill="#3f3a3c"/><path d="m13 38 11 7 11-7-2 6-9 4-9-4z" fill="#ffe9a8"/><ellipse cx="24" cy="22" rx="17.5" ry="15" fill="#4a4446"/><ellipse cx="24" cy="27" rx="7.5" ry="5.5" fill="#e9d3bd"/><g class="eyes" fill="#fff"><circle cx="16" cy="20" r="2.7"/><circle cx="32" cy="20" r="2.7"/></g><g fill="#241d1c"><circle cx="16.4" cy="20.3" r="1.7"/><circle cx="31.6" cy="20.3" r="1.7"/></g><g fill="#f08a80" opacity=".8"><ellipse cx="12" cy="25" rx="2.4" ry="1.5"/><ellipse cx="36" cy="25" rx="2.4" ry="1.5"/></g><ellipse cx="24" cy="24.8" rx="2.5" ry="1.7" fill="#3d2f2a"/><path d="M21.5 28.300q2.5 2.6 5 0" fill="none" stroke="#5a3a32" stroke-width="1.3" stroke-linecap="round"/>']};
 // 國曆和農曆的顯示期間 [節日, 開始, 結束]，用 月*100+日 表示。連假大家不一定看，所以提前幾天開始
-const SOLAR=[['xmas',1218,1225],['newyear',1229,1231],['newyear',101,104],['children',401,404],['labour',428,501],['father',805,808],['teacher',925,928],['national',1007,1010]];
+const SOLAR=[['xmas',1218,1225],['newyear',1231,1231],['newyear',101,101],['children',401,404],['labour',428,501],['father',805,808],['teacher',925,928],['national',1007,1010]];
 const LUNAR=[['spring',1224,1230],['spring',101,105],['lantern',112,115],['dragon',502,505],['moon',812,815]];
 function holiday(now=new Date()){
  const read=calendar=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-u-ca-'+calendar,{timeZone:'Asia/Taipei',year:'numeric',month:'numeric',day:'numeric',weekday:'short'}).formatToParts(now).map(x=>[x.type,x.value]));
@@ -28,8 +28,10 @@ function holiday(now=new Date()){
  return (!lunar.leap&&hit(LUNAR,lunar.md))||(solar.m===5&&sunday>=8&&sunday<=14&&sunday-solar.d<=3&&'mother')||hit(SOLAR,solar.md)||''}
 // 只是裝飾，瀏覽器不支援農曆時就不顯示，不能影響看新聞
 const decor=document.getElementById('decor');
+// 網址加上 ?holiday=newyear 這類參數可以先看某個節日，不受日期和一天一次限制
+const preview=new URLSearchParams(location.search).get('holiday'),trying=Object.hasOwn(DECOR,preview||'');
 function decorate(){
- let name='';try{name=holiday()}catch{}
+ let name='';try{name=trying?preview:holiday()}catch{}
  if(decor.dataset.name===name)return;
  decor.dataset.name=name;decor.hidden=!name;
  if(!name)return;
@@ -40,11 +42,11 @@ const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 // 台灣今天的日期；十二月底的元旦開場是預告明年
 function today(){const [y,m,d]=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-');return {day:y+m+d,year:m==='12'?+y+1:+y}}
 // 有整幕動畫的節日：[準備時的提示, 按鈕說明, 播放時的提示, 開始]
-const SCENES={newyear:['點一下 101，開始倒數','開始倒數，放煙火','點天空，再放一朵煙火',()=>fireworks(part('sky'),today().year,()=>party.close())],
+const SCENES={newyear:['點一下 101，開始倒數','開始倒數，放煙火','點天空，再放一朵煙火',()=>fireworks(part('art'),today().year,()=>party.close())],
 xmas:['點一下，出發送禮物','聖誕老公公出發送禮物','點天空，撒一把星星',()=>sleigh(part('sky'),part('art'),()=>party.close())]};
 let scene,ending;
 function openParty(){
- const name=decor.dataset.name,[title,,bits,art]=DECOR[name],big=!calm()&&SCENES[name];
+ const name=decor.dataset.name,[title,,bits,art]=DECOR[name],big=!calm()&&(name!=='newyear'||fireworks.works())&&SCENES[name];
  party.dataset.name=name;party.className=big?'night':'';
  part('name').textContent=title;part('art').innerHTML=big?'':`<svg viewBox="0 0 48 48" aria-hidden="true">${art}</svg>`;
  part('hint').textContent=big?big[0]:'點我一下';
@@ -72,10 +74,11 @@ function play(e){
 // 一台設備一天只自動出現一次；存不了紀錄就不出現，免得每次都擋住新聞
 function greet(){
  if(!decor.dataset.name||party.open||document.querySelector('dialog[open]'))return;
+ if(trying)return openParty();
  const {day}=today();
  try{if(localStorage.getItem('opening')===day)return;localStorage.setItem('opening',day);if(localStorage.getItem('opening')!==day)return}catch{return}
  openParty()}
 if(decor&&party){
  decorate();decor.onclick=openParty;part('hit').onclick=play;part('skip').onclick=()=>party.close();
  party.onclose=()=>{scene?.stop();scene=null;clearTimeout(ending);ending=0;part('bits').textContent='';document.getElementById('deck').focus({preventScroll:true})};
- greet();document.addEventListener('visibilitychange',()=>{if(!document.hidden){decorate();greet()}})}
+ greet();document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!trying){decorate();greet()}})}
