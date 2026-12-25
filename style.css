@@ -7,17 +7,14 @@ button,a.src{font:inherit;color:inherit;border:0;background:none;cursor:pointer;
 :focus-visible{outline:3px solid #46698a;outline-offset:2px}
 header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 20px 8px;width:100%;max-width:1000px;margin:auto;flex:none}
 h1{font-size:22px;line-height:1.2;font-weight:900;margin:0}
-/* 節慶角色，比標題高，但不撐高標題列；點了會跳一下，撒出小圖 */
+/* 節慶角色，比標題高，但不撐高標題列；點了再看一次滿版開場 */
 #title{display:flex;align-items:center;gap:6px}h1{white-space:nowrap}
 #decor{position:relative;z-index:1;flex:none;width:38px;height:26px;min-height:0;padding:0}#decor[hidden]{display:none}#decor::after{content:'';position:absolute;inset:-10px -3px -4px}
 #decor svg{display:block;width:38px;height:38px;margin-top:-9px;transform-origin:50% 100%}
-#decor .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
-#decor.hop svg{animation:hop .5s ease-out 3}
-#rain{position:fixed;inset:0;z-index:5;overflow:hidden;pointer-events:none}#rain span{position:absolute;font-size:20px;line-height:1;opacity:0;animation:rain 1.7s var(--wait) ease-in}
+.eyes{transform-box:fill-box;transform-origin:center;animation:blink 4.5s infinite}
 @keyframes blink{0%,94%,100%{transform:none}97%{transform:scaleY(.1)}}
 @keyframes hop{0%,100%{transform:none}15%{transform:scale(1.1,.88)}50%{transform:translateY(-7px) rotate(8deg)}85%{transform:scale(1.06,.94)}}
-@keyframes rain{0%{opacity:0;transform:translate(-50%,-50%) scale(.3)}15%{opacity:1}30%{opacity:1;transform:translate(calc(-50% + var(--x)*.6),var(--up)) scale(1.1);animation-timing-function:ease-in}80%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--x)),var(--y)) rotate(var(--turn))}}
-@media(prefers-reduced-motion:reduce){#decor .eyes{animation:none}}
+@media(prefers-reduced-motion:reduce){.eyes,#party *{animation:none!important}}
 @media(max-width:374px){#title{gap:2px}#decor,#decor svg{width:26px}#decor svg{height:26px;margin-top:0}}
 @media(max-width:339px){header{gap:6px}#title h1{font-size:17px}#decor,#decor svg{width:22px}#decor svg{height:22px;margin-top:2px}}
 /* 日期可以點，::after 把可點範圍撐大 */
@@ -73,3 +70,19 @@ dialog button{width:100%;margin-top:18px;border-radius:24px;background:var(--mai
 .er{--c:#a4533f;--t:#fff;--tile:#e2bfb0;--i2:#a4533f;--i3:#e2bfb0}
 /* 分享出去的連結頁 c/*.html */
 .one{display:block;max-width:440px;margin:auto;padding:16px 20px 32px;overflow:auto}.one img{display:block;width:100%;border-radius:22px}
+/* 節日的滿版開場，每個節日一個底色 */
+#party{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;border-radius:0;overflow:hidden;background:var(--sky);color:var(--say);text-align:center;outline:0;transition:opacity .5s}
+#party[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;animation:show .4s}#party.bye{opacity:0}
+#party{--sky:#2f6b58;--say:#fff}#party[data-name=newyear]{--sky:#1c2550}#party[data-name=spring]{--sky:#f6cf74;--say:#3a2620}#party[data-name=lantern]{--sky:#2f3d6b}#party[data-name=children]{--sky:#ffe6a3;--say:#3a2c22}#party[data-name=labour]{--sky:#93cfd3;--say:#1f3336}#party[data-name=mother]{--sky:#ffe3e0;--say:#4a2a30}#party[data-name=dragon]{--sky:#f8e9b8;--say:#2f3a20}#party[data-name=father]{--sky:#c4dfee;--say:#22333f}#party[data-name=teacher]{--sky:#d3e5cb;--say:#2b3528}#party[data-name=moon]{--sky:#2c3b68}#party[data-name=national]{--sky:#bf4338}
+#party h2{position:relative;margin:0;padding:0 24px;min-height:2.7em;display:flex;align-items:flex-end;font-size:clamp(26px,7.5vw,40px);line-height:1.35;text-wrap:balance}
+#partyhit{position:relative;width:auto;margin:0;padding:0;background:none;border-radius:32px;color:inherit}#partyart{display:block}
+#partyart svg{display:block;width:min(64vw,40vh,320px);height:min(64vw,40vh,320px);transform-origin:50% 100%;animation:sway 3s ease-in-out infinite}#party.hop #partyart svg{animation:hop .5s ease-out 4}
+#partyhint{position:relative;min-height:1.6em;font-size:18px;font-weight:700}
+#party #partyskip{position:absolute;left:50%;bottom:max(18px,env(safe-area-inset-bottom));transform:translateX(-50%);width:auto;margin:0;padding:0 20px;background:none;color:inherit;font-weight:500;font-size:15px;text-decoration:underline;text-underline-offset:4px}
+#partybits{position:absolute;inset:0;pointer-events:none}#partybits span{position:absolute;font-size:26px;line-height:1;opacity:.55;animation:float 5s var(--wait) ease-in-out infinite}#partybits .fly{font-size:34px;opacity:0;animation:fly 1.8s ease-out}
+#partysky{display:none}#party.night #partysky{display:block;position:absolute;inset:0;width:100%;height:100%}#party.night h2{display:none}#party.night #partyhit{position:absolute;inset:0;width:100%;height:100%;border-radius:0;outline:0}#party.night #partyhint{position:absolute;bottom:58px;pointer-events:none;font-size:16px}
+@media(max-height:480px){#party[open]{gap:4px;padding-bottom:52px}#party h2{min-height:0}#partyart svg{width:42vh;height:42vh}}
+@keyframes show{from{opacity:0}}
+@keyframes sway{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg) translateY(-6px)}}
+@keyframes float{50%{transform:translateY(-16px) rotate(12deg)}}
+@keyframes fly{0%{opacity:0;transform:translate(-50%,-50%) scale(.2)}12%{opacity:1}75%{opacity:1}100%{opacity:0;transform:translate(calc(-50% + var(--x)),calc(-50% + var(--y))) rotate(var(--turn))}}
