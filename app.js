@@ -2,7 +2,7 @@
 const LIKE_URL='https://script.google.com/macros/s/AKfycbz_D5KwdTi53FPG56yA2Tl3KV89tGYIaVPZolXMDDaepV-F6Xjpcl4gPoVrP5263J0/exec';
 const SHORT={law:'法令',tech:'科技',market:'人力',pay:'薪酬',ai:'AI',er:'員工關係'};
 const $=i=>document.getElementById(i);
-const deck=$('deck');let all=[],latest='',cards=[],areas=[],cur=0;
+const deck=$('deck');let all=[],times={},latest='',cards=[],areas=[],cur=0;
 
 // 讀者意見：1 有幫助、-1 不需要、0 沒有意見。每張圖卡用不同的隨機代碼，才能更改，又不會把同一人的意見連在一起
 const memory={};
@@ -39,7 +39,7 @@ function share(k){
  const page=new URL(k.page,location.href).href,image=k.page.replace('.html','.png');
  $('shareimg').src=image;$('shareimg').alt=k.title;
  $('toline').href='https://social-plugins.line.me/lineit/share?url='+encodeURIComponent(page);
- $('tomail').href=`mailto:?subject=${encodeURIComponent(k.title)}&body=${encodeURIComponent(`${k.summary}\n\n原文：${k.url}\n圖卡：${page}`)}`;
+ $('tomail').href=`mailto:?subject=${encodeURIComponent(k.title)}&body=${encodeURIComponent(`${k.summary}${k.quote?`（${k.source} ${k.author}）`:''}\n\n原文：${k.url}\n圖卡：${page}`)}`;
  $('save').href=image;
  const files=canFiles();
  $('toapp').hidden=!files;$('tomail').hidden=$('save').hidden=files;
@@ -78,16 +78,19 @@ function mark(){
 function go(i){const a=deck.children[Math.max(0,Math.min(cards.length-1,i))];deck.scrollTo({left:a.offsetLeft-deck.offsetLeft-(deck.clientWidth-a.offsetWidth)/2})}
 function message(text){deck.innerHTML=`<p id="empty">${esc(text)}</p>`;$('nav').hidden=true}
 
-const longDay=s=>{const d=new Date(s+'T00:00:00');return `${d.getMonth()+1}月${d.getDate()}日星期${'日一二三四五六'[d.getDay()]}`};
+const weekday=s=>'日一二三四五六'[new Date(s+'T00:00:00').getDay()];
+const monthDay=s=>{const [,m,d]=s.split('-').map(Number);return `${m}月${d}日`};
+const longDay=s=>`${monthDay(s)}星期${weekday(s)}`;
 function show(data){
- all=data.cards.filter(k=>SHORT[k.area]);
+ all=data.cards.filter(k=>SHORT[k.area]);times=data.times||{};
  if(!all.length)return message('目前沒有圖卡。');
  latest=all[0].edition;
  $('date').hidden=false;showDay(latest)}
 function showDay(date){
  cards=all.filter(k=>k.edition===date);areas=[...new Set(cards.map(k=>k.area))];
- $('date').textContent=longDay(date);$('date').classList.toggle('past',date!==latest);
- $('date').setAttribute('aria-label',`${longDay(date)}，選擇其他日期`);
+ // 螢幕窄時先省略星期，再省略「更新」
+ $('date').innerHTML=`<span>${monthDay(date)}<i class="wk"> 週${weekday(date)}</i>${times[date]?` ${esc(times[date])}<i class="upd"> 更新</i>`:''}</span>`;$('date').classList.toggle('past',date!==latest);
+ $('date').setAttribute('aria-label',`${longDay(date)}${times[date]?` ${times[date]} 更新`:''}，選擇其他日期`);
  deck.innerHTML=cards.map(card).join('');
  if(LIKE_URL)[...deck.children].forEach((a,i)=>a.querySelector('.act').insertAdjacentHTML('beforeend',voteButtons(cards[i].id)));
  $('chips').innerHTML=areas.map(a=>`<button class="${a}" aria-label="${esc(cards.find(k=>k.area===a).area_name)}">${SHORT[a]}</button>`).join('');

@@ -10,6 +10,7 @@ h1{font-size:22px;line-height:1.2;font-weight:900;margin:0}
 /* 日期可以點，::after 把可點範圍撐大 */
 #date{position:relative;display:flex;align-items:center;gap:6px;min-height:0;margin-top:3px;padding:0;font-size:13px;line-height:1.5;color:var(--dim);white-space:nowrap}#date[hidden]{display:none}
 #date::before{content:'';order:1;width:6px;height:6px;margin-top:-3px;border:solid;border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}#date::after{content:'';position:absolute;inset:-14px -10px -10px}
+#date i{font-style:normal}@media(max-width:369px){#date .wk{display:none}}@media(max-width:339px){#date .upd{display:none}}
 #date.past{color:var(--ink);font-weight:700}
 #daylist{margin-top:14px}dialog #daylist button{display:flex;gap:8px;white-space:nowrap;justify-content:space-between;align-items:center;margin-top:8px;padding:0 18px;background:var(--soft);color:var(--ink);font-weight:500}dialog #daylist button[aria-current]{background:none;border:1.5px solid;font-weight:700}
 #sub{background:var(--main);color:#fff;border-radius:22px;padding:0 18px;font-weight:700;font-size:15px;flex:none}

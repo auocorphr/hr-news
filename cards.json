@@ -1,5 +1,10 @@
 {
  "date": "2026-12-25",
+ "times": {
+  "2026-12-25": "08:25",
+  "2026-12-24": "08:23",
+  "2026-12-23": "18:16"
+ },
  "cards": [
   {
    "id": "db514bd6a52a",
@@ -121,38 +126,6 @@
    "page": "c/43f3e18f0dd5.html"
   },
   {
-   "id": "5a4735ed87ac",
-   "area": "law",
-   "area_name": "勞動法令",
-   "title": "2027年勞動新制上路，持續守護勞工！",
-   "summary": "自2027年1月1日起，每月最低工資調升為30,900元，每小時最低工資調升為205元，約220萬名勞工受惠。同時，外送員每筆訂單基本報酬之保障金額也配合調升。",
-   "original": "",
-   "source": "勞動部",
-   "published": "2026-12-23",
-   "url": "https://www.mol.gov.tw/1607/1632/1633/102791/",
-   "region": "local",
-   "country": "臺灣",
-   "lang": "zh",
-   "edition": "2026-12-23",
-   "page": "c/5a4735ed87ac.html"
-  },
-  {
-   "id": "0a8017e68b9d",
-   "area": "law",
-   "area_name": "勞動法令",
-   "title": "危險作業風險評估及通報新制明年元旦上路 勞動部提供線上工具及輔導資源協助業者事前防災",
-   "summary": "勞動部公告危險作業風險評估、預防措施及作業前通報相關規定，將自116年1月1日起施行，協助業者事前防災並降低職災。",
-   "original": "",
-   "source": "勞動部",
-   "published": "2026-12-22",
-   "url": "https://www.mol.gov.tw/1607/1632/1633/102772/",
-   "region": "local",
-   "country": "臺灣",
-   "lang": "zh",
-   "edition": "2026-12-23",
-   "page": "c/0a8017e68b9d.html"
-  },
-  {
    "id": "1f73d946d074",
    "area": "law",
    "area_name": "勞動法令",
@@ -185,6 +158,38 @@
    "url": "https://www.mol.gov.tw/1607/1632/1633/102673/",
    "edition": "2026-12-23",
    "page": "c/49f9da175408.html"
+  },
+  {
+   "id": "5a4735ed87ac",
+   "area": "law",
+   "area_name": "勞動法令",
+   "title": "2027年勞動新制上路，持續守護勞工！",
+   "summary": "自2027年1月1日起，每月最低工資調升為30,900元，每小時最低工資調升為205元，約220萬名勞工受惠。同時，外送員每筆訂單基本報酬之保障金額也配合調升。",
+   "original": "",
+   "source": "勞動部",
+   "published": "2026-12-23",
+   "url": "https://www.mol.gov.tw/1607/1632/1633/102791/",
+   "region": "local",
+   "country": "臺灣",
+   "lang": "zh",
+   "edition": "2026-12-23",
+   "page": "c/5a4735ed87ac.html"
+  },
+  {
+   "id": "0a8017e68b9d",
+   "area": "law",
+   "area_name": "勞動法令",
+   "title": "危險作業風險評估及通報新制明年元旦上路 勞動部提供線上工具及輔導資源協助業者事前防災",
+   "summary": "勞動部公告危險作業風險評估、預防措施及作業前通報相關規定，將自116年1月1日起施行，協助業者事前防災並降低職災。",
+   "original": "",
+   "source": "勞動部",
+   "published": "2026-12-22",
+   "url": "https://www.mol.gov.tw/1607/1632/1633/102772/",
+   "region": "local",
+   "country": "臺灣",
+   "lang": "zh",
+   "edition": "2026-12-23",
+   "page": "c/0a8017e68b9d.html"
   },
   {
    "id": "8f8c626e7ceb",
@@ -353,6 +358,23 @@
    "page": "c/567b122063a3.html"
   },
   {
+   "id": "ccaa29a39ba1",
+   "area": "er",
+   "area_name": "員工關係與組織風險",
+   "region": "global",
+   "country": "美國",
+   "lang": "en",
+   "title": "Nalco Company 與 Ecolab 將在 EEOC 歧視訴訟中支付 $125,000",
+   "summary": "Nalco Company, LLC 與 Ecolab, Inc. 將支付 $125,000 並提供其他救濟以達成和解。",
+   "detail": "Nalco Company, LLC 與 Ecolab, Inc. 將支付 $125,000，並提供其他救濟，以解決美國平等就業機會委員會（EEOC）所提起的身心障礙與年齡歧視訴訟。",
+   "original": "Nalco Company, LLC and Ecolab, Inc. to Pay $125,000 in EEOC Disability and Age Discrimination Suit",
+   "source": "美國 EEOC",
+   "published": "2026-12-14",
+   "url": "https://www.eeoc.gov/newsroom/nalco-company-llc-and-ecolab-inc-pay-125000-eeoc-disability-and-age-discrimination-suit",
+   "edition": "2026-12-23",
+   "page": "c/ccaa29a39ba1.html"
+  },
+  {
    "id": "4e48ec2c8092",
    "area": "er",
    "area_name": "員工關係與組織風險",
@@ -383,24 +405,7 @@
    "lang": "en",
    "edition": "2026-12-23",
    "page": "c/225da6253fa4.html"
-  },
-  {
-   "id": "ccaa29a39ba1",
-   "area": "er",
-   "area_name": "員工關係與組織風險",
-   "region": "global",
-   "country": "美國",
-   "lang": "en",
-   "title": "Nalco Company 與 Ecolab 將在 EEOC 歧視訴訟中支付 $125,000",
-   "summary": "Nalco Company, LLC 與 Ecolab, Inc. 將支付 $125,000 並提供其他救濟以達成和解。",
-   "detail": "Nalco Company, LLC 與 Ecolab, Inc. 將支付 $125,000，並提供其他救濟，以解決美國平等就業機會委員會（EEOC）所提起的身心障礙與年齡歧視訴訟。",
-   "original": "Nalco Company, LLC and Ecolab, Inc. to Pay $125,000 in EEOC Disability and Age Discrimination Suit",
-   "source": "美國 EEOC",
-   "published": "2026-12-14",
-   "url": "https://www.eeoc.gov/newsroom/nalco-company-llc-and-ecolab-inc-pay-125000-eeoc-disability-and-age-discrimination-suit",
-   "edition": "2026-12-23",
-   "page": "c/ccaa29a39ba1.html"
   }
  ],
- "version": "309eca4751"
+ "version": "93356e7764"
 }
