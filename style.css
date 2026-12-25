@@ -47,6 +47,8 @@ dialog::backdrop{background:#000a}dialog h2{font-size:22px}dialog h3{margin:14px
 dialog button{width:100%;margin-top:18px;border-radius:24px;background:var(--main);color:#fff;font-weight:700}
 #shareimg{display:block;height:min(38vh,320px);margin:12px auto 0;border-radius:14px}dialog .big{width:100%;background:none;color:inherit}dialog .big[hidden]{display:none}dialog .big:disabled{opacity:.4}
 @media(max-height:700px){.head{margin-top:10px}.act{padding:4px 28px 10px}}
+/* 電腦：第一張圖卡對齊標題左邊，不置中。寬度和 app.js 的 WIDE 一致 */
+@media(min-width:700px){#deck{padding-inline:max(20px,calc(50% - 480px));scroll-padding-inline:max(20px,calc(50% - 480px))}article{scroll-snap-align:start}}
 @media(prefers-reduced-motion:reduce){#deck{scroll-behavior:auto}}
 /* 配色：--c 底色、--t 文字、--tile 圖示底色；--i1 到 --i3 是圖示的顏色 */
 :root{--main:#3d3630;--i1:#3d3630}

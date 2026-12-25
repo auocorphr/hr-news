@@ -69,13 +69,23 @@ function more(k){
  $('moresrc').href=/^https:\/\//.test(k.url)?k.url:'#';$('moresrc').textContent=`看原文（${k.source} ${day(k.published)}）`;
  $('more').showModal();$('more').scrollTop=0}
 
+// 電腦上圖卡靠左、一次看得到好幾張，後面幾張捲不到最左邊，所以用按鈕選的那張記在 held，自己捲動時才重新判斷
+const WIDE=matchMedia('(min-width:700px)');let held=null;
+const start=()=>parseFloat(getComputedStyle(deck).paddingLeft);
+const left=a=>a.offsetLeft-deck.offsetLeft;
 function mark(){
- const m=deck.scrollLeft+deck.clientWidth/2;let best=1e9;
- [...deck.children].forEach((a,i)=>{const d=Math.abs(a.offsetLeft-deck.offsetLeft+a.offsetWidth/2-m);if(d<best){best=d;cur=i}});
+ const end=deck.scrollWidth-deck.clientWidth,wide=WIDE.matches;
+ if(wide&&held!==null)cur=held;
+ else if(wide&&end>0&&deck.scrollLeft>end-2)cur=cards.length-1;
+ else{
+  const m=deck.scrollLeft+(wide?start():deck.clientWidth/2);let best=1e9;
+  [...deck.children].forEach((a,i)=>{const d=Math.abs(left(a)+(wide?0:a.offsetWidth/2)-m);if(d<best){best=d;cur=i}})}
  $('pos').textContent=`${cur+1} / ${cards.length}`;
  [...$('chips').children].forEach((b,i)=>{if(areas[i]===cards[cur].area){b.setAttribute('aria-current','true');$('chips').scrollLeft=b.offsetLeft-$('chips').offsetLeft-60}else b.removeAttribute('aria-current')});
  $('prev').disabled=cur===0;$('fwd').disabled=cur===cards.length-1}
-function go(i){const a=deck.children[Math.max(0,Math.min(cards.length-1,i))];deck.scrollTo({left:a.offsetLeft-deck.offsetLeft-(deck.clientWidth-a.offsetWidth)/2})}
+function go(i){
+ held=Math.max(0,Math.min(cards.length-1,i));const a=deck.children[held];
+ deck.scrollTo({left:left(a)-(WIDE.matches?start():(deck.clientWidth-a.offsetWidth)/2)});if(WIDE.matches)mark()}
 function message(text){deck.innerHTML=`<p id="empty">${esc(text)}</p>`;$('nav').hidden=true}
 
 const weekday=s=>'日一二三四五六'[new Date(s+'T00:00:00').getDay()];
@@ -94,7 +104,7 @@ function showDay(date){
  deck.innerHTML=cards.map(card).join('');
  if(LIKE_URL)[...deck.children].forEach((a,i)=>a.querySelector('.act').insertAdjacentHTML('beforeend',voteButtons(cards[i].id)));
  $('chips').innerHTML=areas.map(a=>`<button class="${a}" aria-label="${esc(cards.find(k=>k.area===a).area_name)}">${SHORT[a]}</button>`).join('');
- $('nav').hidden=false;[...deck.children].forEach(fit);deck.scrollTo({left:0,behavior:'instant'});mark()}
+ $('nav').hidden=false;[...deck.children].forEach(fit);held=null;deck.scrollTo({left:0,behavior:'instant'});mark()}
 // 過刊：點上方日期，選最近幾天的其中一天
 function pickDay(){
  const now=cards[0].edition;
@@ -103,6 +113,7 @@ function pickDay(){
 
 $('chips').onclick=e=>{const b=e.target.closest('button');if(b)go(cards.findIndex(k=>k.area===areas[[...$('chips').children].indexOf(b)]))};
 deck.addEventListener('scroll',()=>cards.length&&mark(),{passive:true});
+['wheel','touchstart'].forEach(e=>deck.addEventListener(e,()=>{held=null},{passive:true}));
 $('likeinfo').hidden=!LIKE_URL;
 addEventListener('resize',()=>{if(cards.length){[...deck.children].forEach(fit);mark()}});
 deck.addEventListener('click',e=>{
