@@ -39,24 +39,27 @@ const party=document.getElementById('party'),part=id=>document.getElementById('p
 const calm=()=>matchMedia('(prefers-reduced-motion:reduce)').matches;
 // 台灣今天的日期；十二月底的元旦開場是預告明年
 function today(){const [y,m,d]=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Taipei',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date()).split('-');return {day:y+m+d,year:m==='12'?+y+1:+y}}
-let night,ending;
+// 有整幕動畫的節日：[準備時的提示, 按鈕說明, 播放時的提示, 開始]
+const SCENES={newyear:['點一下 101，開始倒數','開始倒數，放煙火','點天空，再放一朵煙火',()=>fireworks(part('sky'),today().year,()=>party.close())],
+xmas:['點一下，出發送禮物','聖誕老公公出發送禮物','點天空，撒一把星星',()=>sleigh(part('sky'),part('art'),()=>party.close())]};
+let scene,ending;
 function openParty(){
- const name=decor.dataset.name,[title,,bits,art]=DECOR[name],big=name==='newyear'&&!calm();
+ const name=decor.dataset.name,[title,,bits,art]=DECOR[name],big=!calm()&&SCENES[name];
  party.dataset.name=name;party.className=big?'night':'';
  part('name').textContent=title;part('art').innerHTML=big?'':`<svg viewBox="0 0 48 48" aria-hidden="true">${art}</svg>`;
- part('hint').textContent=big?'點一下 101，開始倒數':'點我一下';
- part('hit').setAttribute('aria-label',big?'開始倒數，放煙火':title+'，點一下看驚喜');
+ part('hint').textContent=big?big[0]:'點我一下';
+ part('hit').setAttribute('aria-label',big?big[1]:title+'，點一下看驚喜');
  part('bits').textContent='';
  if(!big)for(let i=0;i<12;i++)addBit(bits,i,{left:3+i*.618%1*88+'%',top:3+i*7.6+'%','--wait':-i*.7+'s'});
  party.showModal();party.focus({preventScroll:true});
- if(big)night=fireworks(part('sky'),today().year,()=>party.close())}
+ if(big)scene=big[3]()}
 function addBit(bits,i,style){
  const icons=[...new Intl.Segmenter('zh',{granularity:'grapheme'}).segment(bits)].map(s=>s.segment),bit=document.createElement('span');
  bit.textContent=icons[i%icons.length];for(const [k,v] of Object.entries(style))bit.style.setProperty(k,v);
  part('bits').append(bit);return bit}
 // 點角色：跳起來、撒小圖、說祝福，看完自己關
 function play(e){
- if(night){part('hint').textContent='點天空，再放一朵煙火';night.tap(e.clientX,e.clientY);return}
+ if(scene){part('hint').textContent=SCENES[party.dataset.name][2];scene.tap(e.clientX,e.clientY);return}
  const [,words,bits]=DECOR[party.dataset.name];
  part('name').textContent=words;part('hint').textContent='';
  if(!calm()){
@@ -70,9 +73,9 @@ function play(e){
 function greet(){
  if(!decor.dataset.name||party.open||document.querySelector('dialog[open]'))return;
  const {day}=today();
- try{if(localStorage.getItem('party')===day)return;localStorage.setItem('party',day);if(localStorage.getItem('party')!==day)return}catch{return}
+ try{if(localStorage.getItem('opening')===day)return;localStorage.setItem('opening',day);if(localStorage.getItem('opening')!==day)return}catch{return}
  openParty()}
 if(decor&&party){
  decorate();decor.onclick=openParty;part('hit').onclick=play;part('skip').onclick=()=>party.close();
- party.onclose=()=>{night?.stop();night=null;clearTimeout(ending);ending=0;part('bits').textContent='';document.getElementById('deck').focus({preventScroll:true})};
+ party.onclose=()=>{scene?.stop();scene=null;clearTimeout(ending);ending=0;part('bits').textContent='';document.getElementById('deck').focus({preventScroll:true})};
  greet();document.addEventListener('visibilitychange',()=>{if(!document.hidden){decorate();greet()}})}
