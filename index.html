@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html data-version="c063fc7431" lang="zh-Hant-TW"><head><meta charset="utf-8">
+<html data-version="68407987a1" lang="zh-Hant-TW"><head><meta charset="utf-8">
 <title>每日 HR 新聞</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self';style-src 'self';img-src 'self';connect-src 'self' https://script.google.com https://script.googleusercontent.com;manifest-src 'self';base-uri 'none';form-action 'none'">
 <meta name="apple-mobile-web-app-title" content="HR 新聞">
-<link rel="stylesheet" href="style.css?v=c063fc7431">
+<link rel="stylesheet" href="style.css?v=68407987a1">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="icon-180.png">
 </head><body>
-<header><div><div id="title"><h1>每日 HR 新聞</h1><button id="decor" hidden></button></div><button id="date" aria-haspopup="dialog" hidden></button></div><div id="tools"><button id="bell" aria-label="每日提醒"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V10a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></svg></button><button id="sub">加到主畫面</button></div></header>
+<header><div><div id="title"><h1>每日 HR 新聞</h1><button id="decor" hidden></button></div><button id="date" aria-haspopup="dialog" hidden></button></div><div id="tools"><button id="bell" aria-label="每日提醒"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 16V10a6 6 0 0 1 12 0v6l2 2H4zM10 21h4"/></svg></button><button id="sub">加到主畫面</button><button id="pc" hidden>開機自動開啟</button></div></header>
 <main id="deck" tabindex="0" aria-label="圖卡，可左右滑動"></main>
 <footer><div id="nav" hidden><nav><button id="prev" aria-label="上一張">‹</button><b id="pos" aria-live="polite"></b><button id="fwd" aria-label="下一張">›</button></nav>
 <div id="chips" aria-label="跳到面向"></div></div></footer>
@@ -22,6 +22,10 @@
 <dialog id="how" aria-labelledby="howt"><h2 id="howt">加到手機主畫面</h2><p>不用下載 App，也不用註冊。</p>
 <h3>iPhone</h3><p>用 Safari 開啟，點「分享」，選「加入主畫面」。</p><h3>Android</h3><p>用 Chrome 開啟，點右上角選單，選「加到主畫面」。</p>
 <h3>關於內容</h3><p class="small">資料來源為各機關公開的新聞稿，以及少數民間媒體。每張圖卡都標示來源並附原文連結。新聞由系統挑選，必要時由人工調整。中文摘要由 AI 產生，請以原文為準，也不代表各來源立場。標示「原文摘錄」的，標題和文字取自原文，著作權屬原媒體。英國的資料依 Open Government Licence v3.0 使用；加拿大統計局的資料經過改編（Adapted from Statistics Canada），該局並未背書。</p><p class="small" id="likeinfo" hidden>「有幫助」和「不需要」都不記名，只用來了解大家想看哪些新聞。</p><button id="ok">知道了</button></dialog>
+<dialog id="pcguide" aria-labelledby="pct"><button id="pcx" aria-label="關閉">✕</button><h2 id="pct">開機自動打開每日 HR 新聞</h2><p>設定一次，之後登入 Windows 就會自己彈出，也會放在工作列。</p>
+<div class="pick"><button data-who="edge">Edge</button><button data-who="chrome">Chrome</button></div>
+<div class="pick"><button data-tab="no">還沒安裝</button><button data-tab="yes">已經安裝</button><button data-tab="off">檢查或取消</button></div><ol id="pcsteps"></ol>
+<button id="pcgo">開始安裝</button><p class="small" id="pcmanual" hidden></p><p class="small">圖片是示意，實際文字和位置可能因瀏覽器版本略有不同。公司管理的電腦如果沒有這些選項，可能是被公司設定關閉。</p><button id="pcok">關閉</button></dialog>
 <dialog id="remind" aria-labelledby="remindt"><h2 id="remindt">每日提醒</h2><p>在行事曆加上週一到週五早上 <b>8:30</b>（臺灣時間）的提醒，附上這個網站的連結。</p>
 <a class="big" id="ics" href="reminder.ics">iPhone 或 Outlook 行事曆</a><a class="big" href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text=%E7%9C%8B%E4%BB%8A%E5%A4%A9%E7%9A%84%20HR%20%E6%96%B0%E8%81%9E&amp;dates=20261224T083000/20261224T083500&amp;ctz=Asia/Taipei&amp;recur=RRULE%3AFREQ%3DWEEKLY%3BBYDAY%3DMO%2CTU%2CWE%2CTH%2CFR&amp;details=https%3A%2F%2Fauocorphr.github.io%2Fhr-news%2F&amp;crm=AVAILABLE" target="_blank" rel="noopener noreferrer">Google 日曆</a>
 <p class="small">Outlook 要用電腦開啟。新版 Outlook 如果打不開檔案，請到網頁版 Outlook 的「行事曆」→「新增行事曆」→「從檔案上傳」。Google 日曆的通知時間依你自己的預設設定。</p><p class="small">國定假日也會提醒。不需要時，在行事曆刪除整個系列就可以。</p><button id="remindok">關閉</button></dialog>
@@ -29,4 +33,4 @@
 <a class="big" id="toline" target="_blank" rel="noopener">LINE</a><button class="big" id="toapp">Email 或其他 App</button><a class="big" id="tomail" hidden>Email</a><a class="big" id="save" download="hr-news.png" hidden>下載圖卡圖片</a>
 <button id="shareok">關閉</button></dialog>
 <dialog id="party" tabindex="-1" aria-labelledby="partyname"><canvas id="partysky"></canvas><div id="partybits" aria-hidden="true"></div><h2 id="partyname" aria-live="polite"></h2><button id="partyhit"><span id="partyart"></span></button><p id="partyhint"></p><button id="partyskip">直接看新聞</button></dialog>
-<script src="christmas.js?v=c063fc7431"></script><script src="newyear.js?v=c063fc7431"></script><script src="holiday.js?v=c063fc7431"></script><script src="card.js?v=c063fc7431"></script><script src="app.js?v=c063fc7431"></script></body></html>
+<script src="christmas.js?v=68407987a1"></script><script src="newyear.js?v=68407987a1"></script><script src="holiday.js?v=68407987a1"></script><script src="card.js?v=68407987a1"></script><script src="app.js?v=68407987a1"></script><script src="pc.js?v=68407987a1"></script></body></html>
