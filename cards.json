@@ -1,28 +1,30 @@
 {
  "date": "2026-12-28",
  "times": {
-  "2026-12-28": "08:01",
+  "2026-12-28": "08:33",
   "2026-12-25": "08:25",
   "2026-12-24": "08:23",
   "2026-12-23": "18:16"
  },
  "cards": [
   {
-   "id": "42df7911f2c0",
+   "id": "265109f10831",
    "area": "law",
    "area_name": "勞動法令",
-   "region": "global",
-   "country": "英國",
-   "lang": "en",
-   "title": "蘭開夏郡議會因傾卸卡車翻覆致死駕駛案遭到罰款",
-   "summary": "蘭開夏郡議會因傾卸卡車翻覆致死駕駛案遭到罰款 £120,000。",
-   "detail": "蘭開夏郡議會因一起傾卸卡車駕駛遭受致命傷害的事故，遭到罰款 £120,000。該議會坦承違反 1974 年《工作健康與安全法》的第 2(1) 條與第 3(1) 條規定。工作場所運輸仍然是工作場所致命傷害的主要原因之一。",
-   "original": "Lancashire County Council fined after tipper truck overturns and kills driver",
-   "source": "英國職安署",
-   "published": "2026-12-22",
-   "url": "https://press.hse.gov.uk/2026/12/22/lancashire-county-council-fined-after-tipper-truck-overturns-and-kills-driver/",
+   "region": "local",
+   "country": "臺灣",
+   "lang": "zh",
+   "title": "2027年1月新制懶人包！普發1萬、最低工資調漲、產假延長，領錢與申請時間一次看",
+   "summary": "2027年1月新制上路，最低工資調升至30900元、勞保費率升至13%，普發1萬元預計1月26日起領取。各項新制、補助資格及申請時間整理。",
+   "detail": "",
+   "original": "",
+   "source": "數位時代",
+   "published": "2026-12-24",
+   "url": "https://www.bnext.com.tw/article/93651/2027-january-new-regulations",
+   "quote": true,
+   "author": "經理人月刊",
    "edition": "2026-12-28",
-   "page": "c/42df7911f2c0.html"
+   "page": "c/265109f10831.html"
   },
   {
    "id": "231873d8afaa",
@@ -110,21 +112,21 @@
    "page": "c/ded7914bc67a.html"
   },
   {
-   "id": "0f06761a591d",
+   "id": "e1394d25f47c",
    "area": "er",
    "area_name": "員工關係與組織風險",
    "region": "global",
    "country": "美國",
    "lang": "en",
-   "title": "Viscofan USA 將支付 $382,500 和解聯邦種族與原籍歧視指控",
-   "summary": "香腸衣製造商 Viscofan USA 同意支付 $382,500，以和解向美國平等就業機會委員會提出的種族、原籍、年齡與身心障礙歧視指控。",
-   "detail": "",
-   "original": "Viscofan USA to Pay $382,500 to Resolve Federal Race and National Origin Discrimination Charges",
+   "title": "EEOC 通過最終規則以改善聯邦員工與求職者的職場歧視申訴流程",
+   "summary": "美國 EEOC 投票通過一項最終規則，以修改聯邦員工與求職者的職場歧視申訴行政流程。",
+   "detail": "根據 1964 年《民權法案》第七章及其他聯邦就業歧視法規，美國平等就業機會委員會（EEOC）負責監督聯邦員工與求職者的職場歧視申訴流程。EEOC 以 2 比 1 的投票結果，正式批准了一項旨在修訂此行政流程的最終規則。",
+   "original": "EEOC Adopts Final Rule to Improve Workplace Discrimination Complaint Process for Federal Employees and Applicants",
    "source": "美國 EEOC",
-   "published": "2026-12-10",
-   "url": "https://www.eeoc.gov/newsroom/viscofan-usa-pay-382500-resolve-federal-race-and-national-origin-discrimination-charges",
+   "published": "2026-12-07",
+   "url": "https://www.eeoc.gov/newsroom/eeoc-adopts-final-rule-improve-workplace-discrimination-complaint-process-federal",
    "edition": "2026-12-28",
-   "page": "c/0f06761a591d.html"
+   "page": "c/e1394d25f47c.html"
   },
   {
    "id": "db514bd6a52a",
