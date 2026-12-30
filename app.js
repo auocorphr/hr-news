@@ -62,7 +62,7 @@ async function shareText(k){
  try{await navigator.clipboard.writeText(words(k));toast('已複製標題和連結')}
  catch{toast('無法分享，請點來源開啟原文')}}
 
-// 圖卡只放短摘要，點開才看完整的
+// 手機的圖卡只放短摘要，點開才看完整的
 function more(k){
  $('more').className=k.area;$('moretag').textContent=k.area_name;$('moret').textContent=k.title;$('moretext').textContent=k.detail||k.summary;
  $('moreorig').textContent=k.original||'';$('moreorig').lang=k.lang||'en';$('moreorig').hidden=!k.original;
@@ -86,6 +86,19 @@ function mark(){
 function go(i){
  held=Math.max(0,Math.min(cards.length-1,i));const a=deck.children[held];
  deck.scrollTo({left:left(a)-(WIDE.matches?start():(deck.clientWidth-a.offsetWidth)/2)});if(WIDE.matches)mark()}
+// 電腦的圖卡高，直接放完整摘要和原文標題。整排用同一個字級，看起來才整齊；視窗太矮放不下的那張，改回短摘要
+function fill(a,k,full){
+ const p=a.querySelector('.txt p'),text=full&&k.detail||k.summary,more=a.querySelector('.more');
+ p.lastChild.data=text;p.classList.toggle('ragged',latin(text));a.classList.toggle('full',full);
+ a.querySelector('.orig')?.remove();
+ if(full&&k.original){const o=document.createElement('p');o.className='v orig ragged';o.textContent=`原文標題：${k.original}`;a.querySelector('.txt').append(o)}
+ if(more)more.hidden=full}
+function layout(){
+ const list=[...deck.children],wide=WIDE.matches;
+ list.forEach((a,i)=>fill(a,cards[i],wide));
+ if(!wide)return list.forEach(a=>fit(a));
+ if([1.3,1.24,1.18,1.12,1.06,1].some(k=>list.every(a=>fit(a,[k]))))return;
+ list.forEach((a,i)=>{if(!fit(a,[1,.94])){fill(a,cards[i],false);fit(a,[1,.94,.88])}})}
 function message(text){deck.innerHTML=`<p id="empty">${esc(text)}</p>`;$('nav').hidden=true}
 
 const weekday=s=>'日一二三四五六'[new Date(s+'T00:00:00').getDay()];
@@ -104,7 +117,7 @@ function showDay(date){
  deck.innerHTML=cards.map(card).join('');
  if(LIKE_URL)[...deck.children].forEach((a,i)=>a.querySelector('.act').insertAdjacentHTML('beforeend',voteButtons(cards[i].id)));
  $('chips').innerHTML=areas.map(a=>`<button class="${a}" aria-label="${esc(cards.find(k=>k.area===a).area_name)}">${SHORT[a]}</button>`).join('');
- $('nav').hidden=false;[...deck.children].forEach(fit);held=null;deck.scrollTo({left:0,behavior:'instant'});mark()}
+ $('nav').hidden=false;layout();held=null;deck.scrollTo({left:0,behavior:'instant'});mark()}
 // 過刊：點上方日期，選最近幾天的其中一天
 function pickDay(){
  const now=cards[0].edition;
@@ -115,14 +128,14 @@ $('chips').onclick=e=>{const b=e.target.closest('button');if(b)go(cards.findInde
 deck.addEventListener('scroll',()=>cards.length&&mark(),{passive:true});
 ['wheel','touchstart'].forEach(e=>deck.addEventListener(e,()=>{held=null},{passive:true}));
 $('likeinfo').hidden=!LIKE_URL;
-addEventListener('resize',()=>{if(cards.length){[...deck.children].forEach(fit);mark()}});
+addEventListener('resize',()=>{if(cards.length){layout();mark()}});
 deck.addEventListener('click',e=>{
  const a=e.target.closest('article');if(!a)return;
  const k=cards[[...deck.children].indexOf(a)];
  const v=e.target.closest('.vote');if(v)return vote(v);
  if(e.target.closest('.share'))return share(k);
  // 點圖卡任何地方都能打開完整摘要；連結照常開啟，選取文字時不打開
- if(a.querySelector('.more')&&!e.target.closest('.act')&&!String(getSelection()))more(k)});
+ if(a.querySelector('.more:not([hidden])')&&!e.target.closest('.act')&&!String(getSelection()))more(k)});
 $('prev').onclick=()=>go(cur-1);$('fwd').onclick=()=>go(cur+1);
 addEventListener('keydown',e=>{if(!cards.length||document.querySelector('dialog[open]'))return;if(e.key==='ArrowRight'){e.preventDefault();go(cur+1)}if(e.key==='ArrowLeft'){e.preventDefault();go(cur-1)}});
 $('date').onclick=pickDay;$('daysok').onclick=()=>$('days').close();

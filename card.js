@@ -10,13 +10,14 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>`&#${c.charCodeAt(0)};`);
 const link=u=>/^https:\/\//.test(u)?esc(u):'#';
 const day=s=>{const [,m,d]=s.split('-').map(Number);return `${m}/${d}`};
 
+const latin=s=>/[A-Za-z]{2,}[ ,.]+[A-Za-z]{2,}/.test(s); // 有連續英文字時不對齊右邊，字距才不會被拉開
+
 // 網站和分享用的圖片共用同一張圖卡
 function card(k,i,cards){
- const words=/[A-Za-z]{2,}[ ,.]+[A-Za-z]{2,}/.test(k.summary); // 有連續英文字時不對齊右邊，字距才不會被拉開
  const size=k.title.length>45?'xl':k.title.length>26?'l':'';
- return `<article class="${k.area}" aria-label="第 ${i+1} 張，共 ${cards.length} 張"><div class="head"><span class="tag">${esc(k.area_name)}${k.region?`<i>${k.region==='global'?`全球・${esc(k.country)}`:'在地'}</i>`:''}</span><button class="share" aria-label="分享這則新聞"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v8h14v-8"/></svg></button></div><div class="txt"><h2 class="${size}">${esc(k.title)}</h2><p${words?' class="ragged"':''}><span class="icon"><svg viewBox="0 0 100 100" aria-hidden="true">${ICON[k.area]}</svg></span>${esc(k.summary)}</p>${k.quote?`<p class="v quote">原文摘錄・作者 ${esc(k.author)}</p>`:`<p class="v">${k.manual?'編輯推薦':'AI 摘要'}，請以原文為準</p>`}</div>${k.detail||k.original?`<button class="more" aria-haspopup="dialog">${k.detail?'看完整摘要':'看原文標題'}</button>`:''}<div class="act"><a class="src" href="${link(k.url)}" target="_blank" rel="noopener noreferrer">${esc(k.source)} ${day(k.published)}</a></div></article>`}
+ return `<article class="${k.area}" aria-label="第 ${i+1} 張，共 ${cards.length} 張"><div class="head"><span class="tag">${esc(k.area_name)}${k.region?`<i>${k.region==='global'?`全球・${esc(k.country)}`:'在地'}</i>`:''}</span><button class="share" aria-label="分享這則新聞"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 15V3M7.5 7.5 12 3l4.5 4.5M5 12v8h14v-8"/></svg></button></div><div class="txt"><h2 class="${size}">${esc(k.title)}</h2><p${latin(k.summary)?' class="ragged"':''}><span class="icon"><svg viewBox="0 0 100 100" aria-hidden="true">${ICON[k.area]}</svg></span>${esc(k.summary)}</p>${k.quote?`<p class="v quote">原文摘錄・作者 ${esc(k.author)}</p>`:`<p class="v">${k.manual?'編輯推薦':'AI 摘要'}，請以原文為準</p>`}</div>${k.detail||k.original?`<button class="more" aria-haspopup="dialog">${k.detail?'看完整摘要':'看原文標題'}</button>`:''}<div class="act"><a class="src" href="${link(k.url)}" target="_blank" rel="noopener noreferrer">${esc(k.source)} ${day(k.published)}</a></div></article>`}
 
 // 字放到最大又剛好放得下；最小還是放不下就回傳 false，由文字區自己捲動
-function fit(a){
+function fit(a,sizes=[1.12,1.06,1,.94,.88]){
  const box=a.querySelector('.txt');
- return [1.12,1.06,1,.94,.88].some(k=>{a.style.setProperty('--k',k);return box.scrollHeight<=box.clientHeight})}
+ return sizes.some(k=>{a.style.setProperty('--k',k);return box.scrollHeight<=box.clientHeight})}
